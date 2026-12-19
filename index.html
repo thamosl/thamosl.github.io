@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thamotharan | Portfolio</title>
-    <!-- Google Fonts: Syncopate for headings, Inter for body -->
+    <title>Thamotharan D | AI/ML Engineer &amp; Agentic AI Builder</title>
+    <meta name="description"
+        content="Portfolio of Thamotharan D — AI/ML Engineer & Agentic AI Builder specializing in LangGraph, MCP, real-time Voice AI, Agentic RAG, LLM fine-tuning, and FastAPI microservices.">
+    <!-- Google Fonts: Space Grotesk for display headings, Inter for body, JetBrains Mono for code/kickers -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,587 +29,1287 @@
 </head>
 
 <body>
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
+    <!-- Subtle Background Grid & Ambient Glows -->
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
 
-    <div class="loading-screen">
-        <div class="loader-text">INITIALIZING</div>
-        <div class="progress-bar">
-            <div class="progress"></div>
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo" aria-label="Thamotharan D Home">T.D.</a>
+        <nav aria-label="Primary Navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Works</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#certifications" class="nav-link">Certs</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="btn-resume" onclick="openResumeModal()">
+                <i class="fas fa-file-alt"></i> Resume
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu"
+                aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
-    </div>
+    </header>
 
-    <nav class="navbar">
-        <div class="logo">T.</div>
-        <ul class="nav-links">
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#resume" class="nav-link">Journey</a></li>
-            <li><a href="#certifications" class="nav-link">Certs</a></li>
-            <li><a href="#projects" class="nav-link">Work</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-        <button class="btn-primary" onclick="openConnectModal()">Let's Talk</button>
-    </nav>
-
-    <main data-scroll-container>
-        <!-- Home Section -->
+    <main>
+        <!-- Hero Section -->
         <section id="home" class="hero">
-            <div class="hero-content">
-                <p class="subtitle">Data Analyst & Machine Learning Enthusiast</p>
-                <div class="title-wrapper">
-                    <h1 class="hero-title">Thamotharan</h1>
-                </div>
-                <div class="title-wrapper">
-                    <h1 class="hero-title gradient-text">Portfolio.</h1>
-                </div>
-                <p class="hero-description">I design and build data-driven systems that solve real-world problems. My
-                    focus is on combining intelligence, efficiency, and innovation in every solution.</p>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-kicker">THAMOTHARAN D</span>
+                    <h1 class="hero-title">
+                        AI/ML ENGINEER &amp;<br>
+                        <span class="gradient-text">AGENTIC AI BUILDER</span>
+                    </h1>
+                    <p class="hero-description">
+                        B.Tech AI &amp; Data Science graduate (8.6 CGPA) building modular, evaluated,
+                        low-hallucination Agentic AI systems, real-time voice assistants, and RAG pipelines.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn-gradient">
+                            View My Work <span aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#contact" class="btn-ghost">Let's Connect</a>
+                    </div>
 
-                <!-- Daily Quote Section -->
-                <div class="daily-quote" title="This updates every day automatically!">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p id="quoteText" class="quote-text">Loading daily inspiration...</p>
+                    <!-- Daily Inspiration -->
+                    <div class="daily-quote" title="Updates every 24 hours">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p id="quoteText" class="quote-text">Loading daily inspiration...</p>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-background">
-                <div class="glow-orb orb-1"></div>
-                <div class="glow-orb orb-2"></div>
+
+                <!-- Right Visual: Glowing Glassmorphic Architecture Frame -->
+                <div class="hero-visual">
+                    <div class="hero-glass-frame glass-card">
+                        <div class="hero-frame-top">
+                            <div class="status-pill">
+                                <span class="status-dot"></span>
+                                AVAILABLE FOR WORK
+                            </div>
+                            <span class="hero-stack-label">CORE STACK</span>
+                        </div>
+
+                        <!-- Top Skills Showcase -->
+                        <div class="hero-top-skills" aria-label="Top Skills">
+                            <span class="hero-skill-chip"><i class="fab fa-python"></i> Python</span>
+                            <span class="hero-skill-chip"><i class="fas fa-project-diagram"></i> LangGraph</span>
+                            <span class="hero-skill-chip"><i class="fas fa-search"></i> Agentic RAG</span>
+                            <span class="hero-skill-chip"><i class="fas fa-plug"></i> MCP</span>
+                            <span class="hero-skill-chip"><i class="fas fa-bolt"></i> FastAPI</span>
+                            <span class="hero-skill-chip"><i class="fas fa-microphone-alt"></i> Pipecat</span>
+                            <span class="hero-skill-chip"><i class="fas fa-database"></i> Pinecone</span>
+                            <span class="hero-skill-chip"><i class="fas fa-brain"></i> PyTorch</span>
+                            <span class="hero-skill-chip"><i class="fab fa-docker"></i> Docker</span>
+                            <span class="hero-skill-chip"><i class="fab fa-aws"></i> AWS</span>
+                        </div>
+
+                        <!-- Abstract SVG Wave & Node Visual -->
+                        <div class="hero-wave-canvas" aria-hidden="true">
+                            <svg viewBox="0 0 420 220" class="hero-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9" />
+                                        <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.8" />
+                                        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.9" />
+                                    </linearGradient>
+                                    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.5" />
+                                        <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M10 140 C 80 40, 160 190, 230 100 C 300 10, 350 150, 410 70"
+                                    stroke="url(#waveGrad1)" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M10 165 C 95 85, 175 205, 250 120 C 315 45, 365 170, 410 95"
+                                    stroke="url(#waveGrad2)" stroke-width="1.5" stroke-dasharray="5 5" />
+                                <circle cx="95" cy="86" r="5" fill="#6366f1" />
+                                <circle cx="230" cy="100" r="6" fill="#22d3ee" />
+                                <circle cx="345" cy="95" r="5" fill="#7c3aed" />
+                            </svg>
+                        </div>
+
+                        <!-- Floating Metric Cards -->
+                        <div class="hero-floating-cards">
+                            <div class="floating-chip">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div>
+                                    <strong>~1.3s Latency</strong>
+                                    <span>WebRTC Voice AI</span>
+                                </div>
+                            </div>
+                            <div class="floating-chip">
+                                <i class="fas fa-check-double"></i>
+                                <div>
+                                    <strong>90%+ Accuracy</strong>
+                                    <span>Agentic RAG + Judge</span>
+                                </div>
+                            </div>
+                            <div class="floating-chip">
+                                <i class="fas fa-project-diagram"></i>
+                                <div>
+                                    <strong>LangGraph &amp; MCP</strong>
+                                    <span>Tool Orchestration</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container glass-card">
-                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <!-- 01 / ABOUT ME -->
+        <section id="about" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">01 / ABOUT ME</span>
+                    <h2 class="section-title">Engineering <span class="gradient-text">Reliable AI Systems</span></h2>
+                </div>
+
                 <div class="about-grid">
-                    <div class="about-text">
-                        <p>I am a B.Tech fresher specializing in Artificial Intelligence and Data Science, with a strong
-                            interest in building end-to-end data-driven systems. My skill set spans across Machine
-                            Learning, Data Science, Data Analysis, and Data Engineering, allowing me to work across the
-                            complete data lifecycle—from data collection to model deployment.</p>
-                        <p>I have hands-on experience building machine learning models for fraud detection, employee
-                            turnover, and house price prediction, along with a Resume Intelligence System for
-                            skill-based recommendations. I work with Python and SQL to analyze, clean, and visualize
-                            data for meaningful insights.</p>
-                        <p>I have also developed IoT-based solutions using ESP32 to collect real-time data and integrate
-                            it with cloud platforms. I’m passionate about combining data, machine learning, and
-                            engineering to build scalable, real-world solutions.</p>
-                        <div class="skills-container">
-                            <!-- Core Languages -->
-                            <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
-                            <span class="skill-tag"><i class="fas fa-database"></i> SQL</span>
-                            <span class="skill-tag"><i class="fas fa-code"></i> C#</span>
+                    <!-- Left: Profile Photo + Floating Badges + 3 Stat Cards -->
+                    <div class="about-left">
+                        <div class="profile-card glass-card">
+                            <div class="profile-photo-wrapper">
+                                <img src="Images/profile.jpg"
+                                    alt="Thamotharan D Portrait" class="profile-photo" id="profile-img">
+                                <span class="float-badge badge-top-left">
+                                    <i class="fas fa-map-marker-alt"></i> CHENNAI, INDIA
+                                </span>
+                                <span class="float-badge badge-top-right">
+                                    <i class="fas fa-graduation-cap"></i> 8.6 CGPA
+                                </span>
+                                <span class="float-badge badge-bottom">
+                                    <i class="fas fa-robot"></i> AI/ML ENGINEER
+                                </span>
+                            </div>
+                        </div>
 
-                            <!-- Data & Machine Learning -->
-                            <span class="skill-tag"><i class="fas fa-chart-bar"></i> Data Analysis</span>
-                            <span class="skill-tag"><i class="fas fa-robot"></i> Machine Learning</span>
-                            <span class="skill-tag"><i class="fas fa-chart-pie"></i> Data Science</span>
-                            <span class="skill-tag"><i class="fas fa-network-wired"></i> Data Engineering</span>
-                            <span class="skill-tag"><i class="fas fa-broom"></i> Data Cleaning</span>
-
-                            <!-- Libraries & Tools -->
-                            <span class="skill-tag"><i class="fas fa-tools"></i> Scikit-Learn</span>
-                            <span class="skill-tag"><i class="fas fa-calculator"></i> NumPy</span>
-                            <span class="skill-tag"><i class="fas fa-table"></i> Pandas</span>
-                            <span class="skill-tag"><i class="fas fa-chart-line"></i> Power BI</span>
-
-                            <!-- Engineering & Hardware -->
-                            <span class="skill-tag"><i class="fas fa-microchip"></i> ESP32 / IoT</span>
-                            <span class="skill-tag"><i class="fab fa-git-alt"></i> Git / GitHub</span>
+                        <div class="about-stats-grid">
+                            <div class="stat-card glass-card">
+                                <span class="stat-value gradient-text">23+</span>
+                                <span class="stat-label">Projects Built</span>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span class="stat-value gradient-text">24+</span>
+                                <span class="stat-label">Certifications</span>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <span class="stat-value gradient-text">90%+</span>
+                                <span class="stat-label">RAG Accuracy</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="about-visual">
-                        <div class="profile-photo-container">
-                            <!-- Replace src with the actual name of your photo in the folder -->
-                            <img src="Images/Gemini_Generated_Image_5bushq5bushq5bus.png" alt="Thamotharan Photo"
-                                class="profile-photo" id="profile-img">
-                            <div class="photo-glow"></div>
-                        </div>
+
+                    <!-- Right: Bio + 3 Bullet Highlights -->
+                    <div class="about-right glass-card">
+                        <h3>Building Production-Ready Agents &amp; Data Pipelines</h3>
+                        <p>
+                            I am a B.Tech Artificial Intelligence &amp; Data Science graduate from Jerusalem College of
+                            Engineering, Chennai (2022–2026). My work centers on designing modular AI architectures
+                            that bridge research prototypes with reliable, testable production services.
+                        </p>
+                        <p>
+                            From low-latency WebRTC voice agents and Model Context Protocol (MCP) automation servers to
+                            enterprise Agentic RAG pipelines and Power BI analytics, I focus on measurable quality,
+                            structured outputs, and strict guardrails.
+                        </p>
+
+                        <ul class="about-highlights">
+                            <li>
+                                <div class="highlight-icon"><i class="fas fa-crosshairs"></i></div>
+                                <div>
+                                    <strong>Engineering Focus</strong>
+                                    <span>Modular, evaluated, low-hallucination AI systems built for real-world
+                                        reliability.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="highlight-icon"><i class="fas fa-cogs"></i></div>
+                                <div>
+                                    <strong>Approach</strong>
+                                    <span>LangGraph state machines, MCP tool servers, LLM-as-a-Judge evaluation &amp;
+                                        Pytest verification.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="highlight-icon"><i class="fas fa-bolt"></i></div>
+                                <div>
+                                    <strong>Current Focus</strong>
+                                    <span>Agentic workflows, real-time voice AI &amp; containerized FastAPI
+                                        microservices.</span>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Experience & Education Section -->
-        <section id="resume" class="resume">
-            <h2 class="section-title">My <span class="gradient-text">Journey</span></h2>
-            <div class="resume-grid">
-                <!-- Education Column -->
-                <div class="resume-column">
-                    <h3 class="column-title"><i class="fas fa-graduation-cap"></i> Education</h3>
-                    <div class="timeline">
-                        <div class="timeline-item glass-card-small">
-                            <div class="timeline-dot"></div>
-                            <h4>Jerusalem College of Engineering</h4>
-                            <p class="timeline-date">2022 - 2026</p>
-                            <p class="timeline-desc">B.tech Artificial Intelligence and Data Science - 8.1</p>
+        <!-- 02 / FEATURED WORKS -->
+        <section id="projects" class="section-pad">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <span class="section-kicker">02 / FEATURED WORKS</span>
+                        <h2 class="section-title">Selected <span class="gradient-text">Projects</span></h2>
+                    </div>
+                    <div class="filter-bar" id="projectFilterBar" role="tablist" aria-label="Filter projects">
+                        <button class="filter-btn active" data-filter="all">All (23)</button>
+                        <button class="filter-btn" data-filter="ai-agents">AI &amp; Agents (9)</button>
+                        <button class="filter-btn" data-filter="ml-ds">ML &amp; Data Science (8)</button>
+                        <button class="filter-btn" data-filter="dashboards-apps">Dashboards &amp; Apps (6)</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- 1. BEEP Voice Agent -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">Featured • Voice AI</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-microphone-alt"></i>
+                                <span class="ai-metric-chip">~1.3s E2E Latency (891ms LLM • 442ms TTS)</span>
+                            </div>
                         </div>
-                        <div class="timeline-item glass-card-small">
-                            <div class="timeline-dot"></div>
-                            <h4>Sri Sowdambika Convent Matriculation Higher Secondary School</h4>
-                            <p class="timeline-date">2020 - 2022</p>
-                            <p class="timeline-desc">High Secondary Education - 80%</p>
+                        <div class="project-body">
+                            <h3>BEEP Voice Agent</h3>
+                            <p>Real-time WebRTC voice assistant (~1.3s end-to-end latency) paired with an MCP tool
+                                server for OS, browser, and Workspace automation with verbal confirmation guardrails.
+                            </p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Pipecat</span><span>LangGraph</span><span>MCP</span><span>Silero
+                                    VAD</span><span>Deepgram</span><span>Cartesia</span>
+                            </div>
+                            <a href="https://github.com/thamosl/BEEP_Voice_Agent" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Experience Column -->
-                <div class="resume-column">
-                    <h3 class="column-title"><i class="fas fa-briefcase"></i> Experience</h3>
-                    <div class="timeline">
-                        <div class="timeline-item glass-card-small">
-                            <div class="timeline-dot"></div>
-                            <h4>Tech Support Specialist</h4>
-                            <p class="timeline-date">December 2025 - February 2026</p>
-                            <p class="timeline-desc">Effivity Technologies - Designed interactive Power BI dashboards
-                                and dynamic reports, improving reporting efficiency while delivering data-driven
-                                insights using Python, SQL, and C#. Contributed to business process automation and
-                                analytics, demonstrating strong problem-solving skills and a deep understanding of data
-                                systems.</p>
+                    <!-- 2. IT Support Agentic RAG -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">Featured • Agentic RAG</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-headset"></i>
+                                <span class="ai-metric-chip">68% → 90%+ Accuracy via LLM-as-a-Judge</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="certifications">
-            <h2 class="section-title"><span class="gradient-text">Certifications</span></h2>
-            <div class="cert-grid">
-                <!-- Certificate 1 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Big Data with Spark and Hadoop", "Coursera", "Big data.png")'>
-                    <i class="fas fa-medal cert-icon"></i>
-                    <h3>BigData with Spark and Hadoop</h3>
-                    <p>Coursera</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("AWS Cloud Practitioner", "AWS skillsbuild", "AWS Cloud Certificate.png")'>
-                    <i class="fas fa-star cert-icon"></i>
-                    <h3>AWS Cloud Practitioner</h3>
-                    <p>AWS Skillsbuild</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("CISCO Data Analytics", "CISCO Networking Academy", "Data Analytics CISCO.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>CISCO Data Analytics</h3>
-                    <p>CISCO Networking Academy</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("CISCO Data Science", "CISCO Networking Academy", "Data Science CISCO.png")'>
-                    <i class="fas fa-medal cert-icon"></i>
-                    <h3>CISCO Data Science</h3>
-                    <p>CISCO Networking Academy</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("AWS Analytics Part-1", "AWS Skillsbuild", "AWS Analytics Part 1.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>AWS Analytics Part-1</h3>
-                    <p>AWS Skillsbuild</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("AWS Analytics Part-2", "AWS Skillsbuild", "AWS Analytics Part 2.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>AWS Analytics Part-2</h3>
-                    <p>AWS Skillsbuild</p>
-                </div>
-
-                <div class="cert-card glass-card" onclick='openCertModal("Python Basic", "Hacker Rank", "Python Basics.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>Python Basic</h3>
-                    <p>Hacker Rank</p>
-                </div>
-
-                <div class="cert-card glass-card" onclick='openCertModal("SQL Basic", "Hacker Rank", "SQL Basic.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>SQL Basic</h3>
-                    <p>Hacker Rank</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("SQL Intermediate", "Hacker Rank", "SQL INTERMEDIATE.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>SQL Intermediate</h3>
-                    <p>Hacker Rank</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("SQL Advanced", "Hacker Rank", "SQL Advanced.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>SQL Advanced</h3>
-                    <p>Hacker Rank</p>
-                </div>
-
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Tech Support Specialist Intern", "Effivity Technologies", "Tech Support Inern Certificate.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>Tech Support Specialist Intern</h3>
-                    <p>Effivity Technologies</p>
-                </div>
-
-                <!-- Certificate 3 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Data Analyst", "CodSoft", "CodSoft Data Analyst.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>Data Analyst</h3>
-                    <p>CodSoft</p>
-                </div>
-                <!-- Certificate 4 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Data Analyst", "Prodigy", "Prodigy Data Analyst.png")'>
-                    <i class="fas fa-star cert-icon"></i>
-                    <h3>Data Analyst</h3>
-                    <p>Prodigy</p>
-                </div>
-                <!-- Certificate 5 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Data Analyst", "TechnoHacks", "Technohacks Data Analyst.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>Data Analyst</h3>
-                    <p>TechnoHacks</p>
-                </div>
-                <!-- Certificate 6 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Intro to Arificial Intelligence", "Infosys Springboard", "AI.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>Intro to Arificial Intelligence</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 7 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Computer Vision", "Infosys Springboard", "Computer Vision.png")'>
-                    <i class="fas fa-shield-alt cert-icon"></i>
-                    <h3>Computer Vision</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 8 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Data Science", "Infosys Springboard", "Data Science.png")'>
-                    <i class="fas fa-medal cert-icon"></i>
-                    <h3>Data Science</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 9 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Deep Learning", "Infosys Springboard", "Deep Learning.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>deep Learning</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 10 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Natural Language Processing", "Infosys Springboard", "NLP.png")'>
-                    <i class="fas fa-award cert-icon"></i>
-                    <h3>Natural Language Processing</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 11 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Robot Process Automation", "Infosys Springboard", "Robot Process Automation.png")'>
-                    <i class="fas fa-certificate cert-icon"></i>
-                    <h3>Robot Process Automation</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 12 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("Time Management", "Infosys Springboard", "Time Management.png")'>
-                    <i class="fas fa-star cert-icon"></i>
-                    <h3>Time Management</h3>
-                    <p>Infosys Springboard</p>
-                </div>
-                <!-- Certificate 13 -->
-                <div class="cert-card glass-card"
-                    onclick='openCertModal("ISAMRE Symposium", "National Institute of Ocean Technology , chennai", "ISAMRE.png")'>
-                    <i class="fas fa-medal cert-icon"></i>
-                    <h3>ISAMRE Symposium</h3>
-                    <p>National Institute of Ocean Technology , chennai</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="projects">
-            <h2 class="section-title">Selected <span class="gradient-text">Work</span></h2>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-14"></div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/thamosl/Walmart-Sales-Prediction" target="_blank"
-                                class="view-btn">View Project</a>
+                        <div class="project-body">
+                            <h3>IT Support Agentic RAG</h3>
+                            <p>Agentic RAG with semantic retrieval and web-search fallback; boosted accuracy from 68%
+                                to 90%+ via LLM-as-a-Judge evaluation and guardrails, deployed as Pytest-verified
+                                FastAPI microservices.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>LangGraph</span><span>Pinecone</span><span>FastAPI</span><span>LangSmith</span><span>Docker</span>
+                            </div>
+                            <a href="https://github.com/thamosl/IT-Support-Agent-RAG" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Walmart Sales Prediction</h3>
-                        <p>Developed a Regression model to predict the Sales based on Time-Series forecasting. Developed a Naive Baseline Model and Regression Model by comparing these model and Analysed the best model fo predicting Sales.</p>
-                    </div>
-                </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-11"></div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/thamosl/Aviation-Emission-Visualizer" target="_blank"
-                                class="view-btn">View Project</a>
+                    <!-- 3. Deep Search Agent -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">Featured • Multi-Agent</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-globe"></i>
+                                <span class="ai-metric-chip">CoT + HITL Pydantic Structured Outputs</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Aviation Emission Visualizer</h3>
-                        <p>Real-time aviation CO2 emission monitoring dashboard with ML predictions</p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-12"></div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/thamosl/Amazon-Sales-Analysis" target="_blank"
-                                class="view-btn">View Project</a>
+                        <div class="project-body">
+                            <h3>Deep Search Agent</h3>
+                            <p>Multi-step research agent with Chain-of-Thought prompting, Human-in-the-Loop query
+                                refinement via Pydantic structured outputs, and Pytest-tested FastAPI endpoints.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>LangGraph</span><span>FastAPI</span><span>Pydantic</span><span>Gemini</span>
+                            </div>
+                            <a href="https://github.com/thamosl/DeepResearch_Agent" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Amazon Sales Analysis</h3>
-                        <p>The Amazon Sales Analysis Dashboard is an end-to-end data analytics project developed using
-                            Python, Excel, MySQL, and Power BI to analyze Amazon shopping sales data and generate
-                            meaningful business insights.</p>
-                    </div>
-                </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-13"></div>
-                        <div class="project-overlay">
+                    <!-- 4. MicroBert -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">NLP &amp; Embeddings</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-cube"></i>
+                                <span class="ai-metric-chip">Compact Semantic Embeddings</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>MicroBert</h3>
+                            <p>Lightweight micro-level embedding model engineered for compact semantic representation
+                                and fast vector retrieval.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>BERT</span><span>Embeddings</span><span>Transformers</span>
+                            </div>
+                            <a href="https://github.com/thamosl/MicroBert" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 5. Text Summarizer -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">NLP Pipeline</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-align-left"></i>
+                                <span class="ai-metric-chip">Abstractive Text Summarization</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Text Summarizer</h3>
+                            <p>NLP text summarization pipeline built to condense long-form documents into concise,
+                                coherent summaries.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>NLP</span><span>Transformers</span><span>Hugging Face</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Text_Summarizer" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 6. Skincare Assistant -->
+                    <article class="project-card glass-card" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">Domain RAG</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-sparkles"></i>
+                                <span class="ai-metric-chip">Grounded Routine &amp; Product Guidance</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Skincare Assistant</h3>
+                            <p>RAG-based domain assistant delivering grounded skincare routine and ingredient
+                                recommendations.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>RAG</span><span>Vector DB</span><span>Embeddings</span>
+                            </div>
+                            <a href="https://github.com/thamosl/SkincareAssistant" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 7. RoutingModel Fine-Tuning -->
+                    <article class="project-card glass-card extra-project" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">LLM Fine-Tuning</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-sliders-h"></i>
+                                <span class="ai-metric-chip">Llama 3.2 3B • Unsloth + LoRA</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>RoutingModel Fine-Tuning</h3>
+                            <p>Fine-tuned Llama 3.2 3B Instruct model using Unsloth and LoRA for intelligent multi-route
+                                query classification.</p>
+                            <div class="tech-pills">
+                                <span>Llama 3.2</span><span>Unsloth</span><span>LoRA</span><span>PyTorch</span>
+                            </div>
+                            <a href="https://github.com/thamosl/RoutingModel-FineTuning" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 8. HealthcareLLM Fine-Tuning -->
+                    <article class="project-card glass-card extra-project" data-category="ai-agents">
+                        <div class="project-preview project-preview-ai">
+                            <span class="project-badge">LLM Fine-Tuning</span>
+                            <div class="ai-visual-center">
+                                <i class="fas fa-heartbeat"></i>
+                                <span class="ai-metric-chip">Domain-Adapted Medical LLM</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>HealthcareLLM Fine-Tuning</h3>
+                            <p>Domain-adapted healthcare language model fine-tuning pipeline for medical Q&amp;A
+                                tasks.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>LLM</span><span>Fine-Tuning</span><span>Hugging Face</span>
+                            </div>
+                            <a href="https://github.com/thamosl/HealthcareLLM-FineTuning" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 10. Walmart Sales Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/Walmart Analysis.png" alt="Walmart Sales Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Walmart Sales Prediction</h3>
+                            <p>Time-series sales forecasting comparing a naive baseline against regression models to
+                                select the best predictor.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Regression</span><span>Time-Series</span><span>Scikit-learn</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Walmart-Sales-Prediction" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 11. Amazon Sales Analysis -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/Amazon Sales Analysis.png" alt="Amazon Sales Analysis preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Amazon Sales Analysis</h3>
+                            <p>End-to-end analytics dashboard built with Python, Excel, MySQL, and Power BI to surface
+                                e-commerce sales insights.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>MySQL</span><span>Power BI</span><span>Excel</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Amazon-Sales-Analysis" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 12. Customer Behavior Analysis -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/Customer Behavior Analysis.png" alt="Customer Behavior Analysis preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Customer Behavior Analysis</h3>
+                            <p>End-to-end data analytics project using Python, SQL, and Power BI to uncover customer
+                                purchasing patterns.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>SQL</span><span>Power BI</span>
+                            </div>
                             <a href="https://github.com/thamosl/Customer-Behavior-Analysis" target="_blank"
-                                class="view-btn">View Project</a>
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Customer Behavior Analysis</h3>
-                        <p>End-to-end data analytics project using Python, SQL, and Power BI to generate insights and
-                            interactive dashboards.</p>
-                    </div>
-                </div>
+                    </article>
 
-
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-1"></div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/thamosl/Personalized-Learning-Application" target="_blank"
-                                class="view-btn">View Project</a>
+                    <!-- 13. Aviation Emission Visualizer -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/Aviation Emission Visualizer.png"
+                                alt="Aviation Emission Visualizer preview" loading="lazy">
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Personalized Learning Application</h3>
-                        <p>This is a Personalized Course and Job Recommendation system by parsing the user's Resume.</p>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-2"></div>
-                        <div class="project-overlay">
+                        <div class="project-body">
+                            <h3>Aviation Emission Visualizer</h3>
+                            <p>Real-time aviation CO2 emission monitoring dashboard integrated with ML predictions.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Machine Learning</span><span>Visualization</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Aviation-Emission-Visualizer" target="_blank"
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 14. Employee Attendance Analysis Dashboard -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/employee Stats.png" alt="Employee Attendance Analysis Dashboard preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Employee Attendance Dashboard</h3>
+                            <p>Interactive workforce analytics dashboard to visualize attendance data and track
+                                performance metrics.</p>
+                            <div class="tech-pills">
+                                <span>Power BI</span><span>Data Analytics</span><span>KPI Tracking</span>
+                            </div>
                             <a href="https://github.com/thamosl/Attendance-Stats-Dashboard" target="_blank"
-                                class="view-btn">View Project</a>
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 15. Password Masking (Cryptography) -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/Password MAsking.png" alt="Password Masking Cryptography preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Password Masking (Cryptography)</h3>
+                            <p>Secure password masking system using cryptographic techniques to protect sensitive
+                                credentials.</p>
+                            <div class="tech-pills">
+                                <span>Cryptography</span><span>Security</span><span>Authentication</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Password-Masking" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 16. Personalized Learning Application -->
+                    <article class="project-card glass-card extra-project" data-category="dashboards-apps">
+                        <div class="project-preview">
+                            <img src="Images/Learning app.png" alt="Personalized Learning Application preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Personalized Learning Application</h3>
+                            <p>Personalized course and job recommendation system powered by automated resume parsing.
+                            </p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>NLP</span><span>Recommendation</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Personalized-Learning-Application" target="_blank"
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 17. Credit Card Fraud Detection -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/Credit  card fraud.png" alt="Credit Card Fraud Detection preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Credit Card Fraud Detection</h3>
+                            <p>Machine learning system to detect fraudulent credit card transactions by analyzing
+                                anomalies.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Scikit-learn</span><span>Classification</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Fraud_Detection_Prediction" target="_blank"
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 18. Bank Loan Analysis -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/bank loan analysis.png" alt="Bank Loan Analysis preview" loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Bank Loan Analysis</h3>
+                            <p>Data-driven bank loan analysis system to evaluate applicant risk and predict loan
+                                approval.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>ML</span><span>Risk Analysis</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Bank_Loan_Analysis" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 19. Titanic Survival Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/titanic Survival Prediction.png" alt="Titanic Survival Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Titanic Survival Prediction</h3>
+                            <p>Classification model predicting passenger survival from age, gender, class, and travel
+                                features.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Scikit-learn</span><span>EDA</span>
+                            </div>
+                            <a href="https://github.com/thamosl/PRODIGY_DS_02" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 20. Employee Turnover Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/Employee Turnover.png" alt="Employee Turnover Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Employee Turnover Prediction</h3>
+                            <p>Predictive analytics model identifying employee attrition risks from workforce
+                                patterns.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>ML</span><span>Predictive Analytics</span>
+                            </div>
+                            <a href="https://github.com/thamosl/Employee_Turnover_Prediction" target="_blank"
+                                rel="noopener" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 21. House Sales Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/House sales Prediction.png" alt="House Sales Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>House Sales Prediction</h3>
+                            <p>Regression model predicting house prices from location, size, and property features.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Regression</span><span>Scikit-learn</span>
+                            </div>
+                            <a href="https://github.com/thamosl/House_Sales_Prediction" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 22. Marketing Sales Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/Marketing Sales Prediction.png" alt="Marketing Sales Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Marketing Sales Prediction</h3>
+                            <p>Machine learning model forecasting marketing-driven sales from campaign performance
+                                trends.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>ML</span><span>Forecasting</span>
+                            </div>
+                            <a href="https://github.com/thamosl/CODSOFT_TASK_4" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <!-- 23. Iris Classification Prediction -->
+                    <article class="project-card glass-card extra-project" data-category="ml-ds">
+                        <div class="project-preview">
+                            <img src="Images/Iris Classification.png" alt="Iris Classification Prediction preview"
+                                loading="lazy">
+                        </div>
+                        <div class="project-body">
+                            <h3>Iris Classification Prediction</h3>
+                            <p>Supervised classification model identifying iris flower species from petal and sepal
+                                dimensions.</p>
+                            <div class="tech-pills">
+                                <span>Python</span><span>Classification</span><span>Scikit-learn</span>
+                            </div>
+                            <a href="https://github.com/thamosl/CODSOFT_TASK_03" target="_blank" rel="noopener"
+                                class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="projects-toggle-wrap">
+                    <button class="btn-ghost" id="toggleAllProjectsBtn">
+                        Browse All Work (23) <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / SKILLS & EXPERTISE -->
+        <section id="skills" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">03 / SKILLS &amp; EXPERTISE</span>
+                    <h2 class="section-title">Technical <span class="gradient-text">Arsenal</span></h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card glass-card">
+                        <div class="skill-card-head">
+                            <span class="skill-cat-tag">GENAI &amp; AGENTS</span>
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="skill-pills">
+                            <span>LangChain</span>
+                            <span>LangGraph</span>
+                            <span>Model Context Protocol (MCP)</span>
+                            <span>Multi-Agent Orchestration</span>
+                            <span>RAG</span>
+                            <span>Function/Tool Calling</span>
+                            <span>Prompt Engineering</span>
+                            <span>Structured Outputs (Pydantic)</span>
+                            <span>Guardrails</span>
+                            <span>Token Window Optimization</span>
+                            <span>LLM-as-a-Judge</span>
+                            <span>LangSmith (Tracing)</span>
                         </div>
                     </div>
-                    <div class="project-info">
-                        <h3>Employee Attendance Analysis Dashboard</h3>
-                        <p>Designed and developed an interactive employee analysis dashboard to visualize workforce
-                            data, track performance metrics, and identify key trends for better decision-making.</p>
+
+                    <div class="skill-card glass-card">
+                        <div class="skill-card-head">
+                            <span class="skill-cat-tag">ML &amp; FRAMEWORKS</span>
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="skill-pills">
+                            <span>PyTorch</span>
+                            <span>TensorFlow</span>
+                            <span>Scikit-learn</span>
+                            <span>Hugging Face</span>
+                            <span>FastAPI</span>
+                            <span>Pipecat</span>
+                            <span>Pytest</span>
+                        </div>
                     </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-3"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/TECHNOHACKS_PROJ_03"
-                                target="_blank" class="view-btn">View Project</a></div>
+
+                    <div class="skill-card glass-card">
+                        <div class="skill-card-head">
+                            <span class="skill-cat-tag">DATA, CLOUD &amp; TOOLS</span>
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Pinecone</span>
+                            <span>Vector Databases</span>
+                            <span>Semantic Retrieval</span>
+                            <span>Embeddings</span>
+                            <span>Chunking</span>
+                            <span>AWS</span>
+                            <span>Docker</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>CI/CD</span>
+                            <span>Power BI</span>
+                        </div>
                     </div>
-                    <div class="project-info">
-                        <h3>Credit Card Fraud Detection</h3>
-                        <p>Developed a machine learning-based system to detect and prevent fraudulent credit card
-                            transactions by analyzing patterns and anomalies in real-time data.</p>
-                    </div>
-                </div>
-                <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-4"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/PRODIGY_DS_03" target="_blank"
-                                class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Bank Loan Analysis</h3>
-                        <p>Developed a data-driven bank loan analysis system to evaluate applicant risk, predict loan
-                            approval, and support smarter financial decision-making.</p>
-                    </div>
-                </div>
-                <!-- Project 5 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-5"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/PRODIGY_DS_02" target="_blank"
-                                class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Titanic Survival Prediction</h3>
-                        <p>Built a machine learning model to predict passenger survival on the Titanic by analyzing
-                            features like age, gender, class, and travel details.</p>
-                    </div>
-                </div>
-                <!-- Project 6 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-6"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/TECHNOHACKS_PROJ_2"
-                                target="_blank" class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Employee Turnover Prediction</h3>
-                        <p>Developed a predictive analytics model to identify employee turnover risks by analyzing
-                            workforce patterns, helping organizations improve retention and workforce planning.</p>
-                    </div>
-                </div>
-                <!-- Project 7 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-7"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/TECHNOHACKS_PROJ_1"
-                                target="_blank" class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>House Sales Prediction</h3>
-                        <p>Developed a machine learning model to predict house prices based on features like location,
-                            size, amenities, and market trends for accurate real estate valuation.</p>
-                    </div>
-                </div>
-                <!-- Project 8 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-8"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/CODSOFT_TASK_4" target="_blank"
-                                class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Marketing Sales Prediction</h3>
-                        <p>Developed a machine learning model to forecast marketing-driven sales by analyzing campaign
-                            performance, customer behavior, and market trend</p>
-                    </div>
-                </div>
-                <!-- Project 9 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-9"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/CODSOFT_TASK_03"
-                                target="_blank" class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Iris Classification Prediction</h3>
-                        <p>Developed a machine learning model to classify iris flower species based on features like
-                            petal length, petal width, and sepal dimensions.</p>
-                    </div>
-                </div>
-                <!-- Project 10 -->
-                <div class="project-card">
-                    <div class="project-image-wrapper">
-                        <div class="project-image bg-10"></div>
-                        <div class="project-overlay"><a href="https://github.com/thamosl/Password-Masking"
-                                target="_blank" class="view-btn">View Project</a></div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Password Masking(Cryptography)</h3>
-                        <p>Developed a secure password masking system using cryptographic techniques to protect
-                            sensitive data and ensure safe user authentication.</p>
+
+                    <div class="skill-card glass-card">
+                        <div class="skill-card-head">
+                            <span class="skill-cat-tag">LANGUAGES &amp; CORE</span>
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="skill-pills">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>C#</span>
+                            <span>Java</span>
+                            <span>Machine Learning</span>
+                            <span>Deep Learning</span>
+                            <span>NLP</span>
+                            <span>DBMS</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container glass-card contact-card">
-                <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-                <p class="contact-desc">Currently open for new opportunities. Whether you have a question or just want
-                    to say hi, I'll try my best to get back to you!</p>
-                <button onclick="openConnectModal()" class="btn-primary" style="margin-bottom: 3rem;">Say Hello</button>
-                <div class="social-links" style="margin-bottom: 0;">
-                    <a href="https://github.com/thamosl" target="_blank" class="social-icon" title="GitHub"><i
-                            class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/thamo-tharan-042a942b3/" target="_blank" class="social-icon"
-                        title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/thamo_33/" target="_blank" class="social-icon"
-                        title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/918637692826?text=Hi%20Thamotharan!" target="_blank" class="social-icon"
-                        title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <!-- EXPERIENCE & EDUCATION -->
+        <section id="experience" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">JOURNEY &amp; CREDENTIALS</span>
+                    <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+                </div>
+
+                <div class="journey-grid">
+                    <div class="journey-column">
+                        <h3 class="column-heading"><i class="fas fa-briefcase"></i> Experience</h3>
+                        <div class="timeline">
+                            <div class="timeline-card glass-card">
+                                <div class="timeline-dot"></div>
+                                <span class="timeline-date">Dec 2025 – Feb 2026</span>
+                                <h4>Tech Support Analyst Intern</h4>
+                                <p class="timeline-org">Effivity Technologies</p>
+                                <p class="timeline-desc">Diagnosed and resolved technical issues and collaborated with
+                                    engineering and product teams on root causes. Built interactive Power BI
+                                    dashboards and automated reporting workflows using Python, SQL, and C#.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="journey-column">
+                        <h3 class="column-heading"><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div class="timeline">
+                            <div class="timeline-card glass-card">
+                                <div class="timeline-dot"></div>
+                                <span class="timeline-date">2022 – 2026</span>
+                                <h4>B.Tech AI &amp; Data Science</h4>
+                                <p class="timeline-org">Jerusalem College of Engineering, Chennai</p>
+                                <p class="timeline-desc">CGPA: 8.6 / 10</p>
+                            </div>
+                            <div class="timeline-card glass-card">
+                                <div class="timeline-dot"></div>
+                                <span class="timeline-date">2020 – 2022</span>
+                                <h4>Higher Secondary Education</h4>
+                                <p class="timeline-org">Sri Sowdambika Convent Matriculation Higher Secondary School</p>
+                                <p class="timeline-desc">Percentage: 80%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">VERIFIED CREDENTIALS</span>
+                    <h2 class="section-title">Featured <span class="gradient-text">Certifications</span></h2>
+                </div>
+
+                <!-- Top 4 Resume Highlights -->
+                <div class="featured-certs-grid">
+                    <div class="featured-cert-card glass-card clickable-cert"
+                        onclick='openCertModal("Google Data Analytics", "Google / Coursera • 9 Courses • Aug 11, 2026", "Google Data Analytics.png")'>
+                        <div class="featured-cert-icon"><i class="fab fa-google"></i></div>
+                        <div>
+                            <span class="cert-badge">Professional Certificate • 9 Courses</span>
+                            <h3>Google Data Analytics</h3>
+                            <p>Google / Coursera &bull; Aug 11, 2026</p>
+                            <a href="https://coursera.org/verify/professional-cert/O5X5WYGCTQHN" target="_blank"
+                                rel="noopener" class="cert-verify-link" onclick="event.stopPropagation()">Verify
+                                Certificate <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="featured-cert-card glass-card clickable-cert"
+                        onclick='openCertModal("Microsoft AI & ML Engineering", "Microsoft / Coursera • 5 Courses • Jul 28, 2026", "Microsoft AI ML Engineering.png")'>
+                        <div class="featured-cert-icon"><i class="fab fa-microsoft"></i></div>
+                        <div>
+                            <span class="cert-badge">Professional Certificate • 5 Courses</span>
+                            <h3>Microsoft AI &amp; ML Engineering</h3>
+                            <p>Microsoft / Coursera &bull; Jul 28, 2026</p>
+                            <a href="https://coursera.org/verify/professional-cert/1S7VHF8X32PU" target="_blank"
+                                rel="noopener" class="cert-verify-link" onclick="event.stopPropagation()">Verify
+                                Certificate <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="featured-cert-card glass-card clickable-cert"
+                        onclick='openCertModal("SQL Advanced", "HackerRank", "SQL Advanced.png")'>
+                        <div class="featured-cert-icon"><i class="fas fa-database"></i></div>
+                        <div>
+                            <span class="cert-badge">Verified Badge • View</span>
+                            <h3>HackerRank SQL (Advanced)</h3>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>
+                    <div class="featured-cert-card glass-card clickable-cert"
+                        onclick='openCertModal("AWS Certified Cloud Practitioner", "AWS Skillsbuild", "AWS Cloud Certificate.png")'>
+                        <div class="featured-cert-icon"><i class="fab fa-aws"></i></div>
+                        <div>
+                            <span class="cert-badge">Cloud • View</span>
+                            <h3>AWS Certified Cloud Practitioner</h3>
+                            <p>AWS Skillsbuild</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filterable Gallery of all 24 Certificate Images -->
+                <div class="cert-gallery-header">
+                    <h3>Certificate Gallery (24)</h3>
+                    <div class="filter-bar" id="certFilterBar" role="tablist" aria-label="Filter certifications">
+                        <button class="filter-btn active" data-filter="all">All (24)</button>
+                        <button class="filter-btn" data-filter="cloud">Cloud &amp; Big Data</button>
+                        <button class="filter-btn" data-filter="data-ai">Data &amp; AI</button>
+                        <button class="filter-btn" data-filter="coding">Python &amp; SQL</button>
+                        <button class="filter-btn" data-filter="internship">Internships &amp; Events</button>
+                    </div>
+                </div>
+
+                <div class="cert-grid" id="certGrid">
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Microsoft AI & ML Engineering", "Microsoft / Coursera • 5 Courses • Jul 28, 2026", "Microsoft AI ML Engineering.png")'>
+                        <img src="Images/Microsoft AI ML Engineering.png" alt="Microsoft AI & ML Engineering"
+                            loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Microsoft AI &amp; ML Engineering</h4>
+                            <p>Microsoft / Coursera &bull; 5 Courses &bull; Jul 28, 2026</p>
+                            <a href="https://coursera.org/verify/professional-cert/1S7VHF8X32PU" target="_blank"
+                                rel="noopener" class="cert-verify-link" onclick="event.stopPropagation()">Verify
+                                Certificate <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Google Data Analytics", "Google / Coursera • 9 Courses • Aug 11, 2026", "Google Data Analytics.png")'>
+                        <img src="Images/Google Data Analytics.png" alt="Google Data Analytics" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Google Data Analytics</h4>
+                            <p>Google / Coursera &bull; 9 Courses &bull; Aug 11, 2026</p>
+                            <a href="https://coursera.org/verify/professional-cert/O5X5WYGCTQHN" target="_blank"
+                                rel="noopener" class="cert-verify-link" onclick="event.stopPropagation()">Verify
+                                Certificate <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="cloud"
+                        onclick='openCertModal("Big Data with Spark and Hadoop", "Coursera", "Big data.png")'>
+                        <img src="Images/Big data.png" alt="Big Data with Spark and Hadoop" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Big Data with Spark and Hadoop</h4>
+                            <p>Coursera</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="cloud"
+                        onclick='openCertModal("AWS Cloud Practitioner", "AWS Skillsbuild", "AWS Cloud Certificate.png")'>
+                        <img src="Images/AWS Cloud Certificate.png" alt="AWS Cloud Practitioner" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>AWS Cloud Practitioner</h4>
+                            <p>AWS Skillsbuild</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="cloud"
+                        onclick='openCertModal("AWS Analytics Part-1", "AWS Skillsbuild", "AWS Analytics Part 1.png")'>
+                        <img src="Images/AWS Analytics Part 1.png" alt="AWS Analytics Part-1" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>AWS Analytics Part-1</h4>
+                            <p>AWS Skillsbuild</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="cloud"
+                        onclick='openCertModal("AWS Analytics Part-2", "AWS Skillsbuild", "AWS Analytics Part 2.png")'>
+                        <img src="Images/AWS Analytics Part 2.png" alt="AWS Analytics Part-2" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>AWS Analytics Part-2</h4>
+                            <p>AWS Skillsbuild</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("CISCO Data Analytics", "CISCO Networking Academy", "Data Analytics CISCO.png")'>
+                        <img src="Images/Data Analytics CISCO.png" alt="CISCO Data Analytics" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>CISCO Data Analytics</h4>
+                            <p>CISCO Networking Academy</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("CISCO Data Science", "CISCO Networking Academy", "Data Science CISCO.png")'>
+                        <img src="Images/Data Science CISCO.png" alt="CISCO Data Science" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>CISCO Data Science</h4>
+                            <p>CISCO Networking Academy</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="coding"
+                        onclick='openCertModal("Python Basic", "HackerRank", "Python Basics.png")'>
+                        <img src="Images/Python Basics.png" alt="Python Basic" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Python Basic</h4>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="coding"
+                        onclick='openCertModal("SQL Basic", "HackerRank", "SQL Basic.png")'>
+                        <img src="Images/SQL Basic.png" alt="SQL Basic" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>SQL Basic</h4>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="coding"
+                        onclick='openCertModal("SQL Intermediate", "HackerRank", "SQL INTERMEDIATE.png")'>
+                        <img src="Images/SQL INTERMEDIATE.png" alt="SQL Intermediate" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>SQL Intermediate</h4>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="coding"
+                        onclick='openCertModal("SQL Advanced", "HackerRank", "SQL Advanced.png")'>
+                        <img src="Images/SQL Advanced.png" alt="SQL Advanced" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>SQL Advanced</h4>
+                            <p>HackerRank</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("Tech Support Specialist Intern", "Effivity Technologies", "Tech Support Inern Certificate.png")'>
+                        <img src="Images/Tech Support Inern Certificate.png" alt="Tech Support Specialist Intern"
+                            loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Tech Support Specialist Intern</h4>
+                            <p>Effivity Technologies</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("Data Analyst", "CodSoft", "CodSoft Data Analyst.png")'>
+                        <img src="Images/CodSoft Data Analyst.png" alt="CodSoft Data Analyst" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Data Analyst</h4>
+                            <p>CodSoft</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("Data Analyst", "Prodigy", "Prodigy Data Analyst.png")'>
+                        <img src="Images/Prodigy Data Analyst.png" alt="Prodigy Data Analyst" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Data Analyst</h4>
+                            <p>Prodigy</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("Data Analyst", "TechnoHacks", "Technohacks Data Analyst.png")'>
+                        <img src="Images/Technohacks Data Analyst.png" alt="TechnoHacks Data Analyst" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Data Analyst</h4>
+                            <p>TechnoHacks</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Intro to Artificial Intelligence", "Infosys Springboard", "AI.png")'>
+                        <img src="Images/AI.png" alt="Intro to Artificial Intelligence" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Intro to Artificial Intelligence</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Computer Vision", "Infosys Springboard", "Computer Vision.png")'>
+                        <img src="Images/Computer Vision.png" alt="Computer Vision" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Computer Vision</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Data Science", "Infosys Springboard", "Data Science.png")'>
+                        <img src="Images/Data Science.png" alt="Data Science" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Data Science</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Deep Learning", "Infosys Springboard", "Deep Learning.png")'>
+                        <img src="Images/Deep Learning.png" alt="Deep Learning" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Deep Learning</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Natural Language Processing", "Infosys Springboard", "NLP.png")'>
+                        <img src="Images/NLP.png" alt="Natural Language Processing" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Natural Language Processing</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="data-ai"
+                        onclick='openCertModal("Robot Process Automation", "Infosys Springboard", "Robot Process Automation.png")'>
+                        <img src="Images/Robot Process Automation.png" alt="Robot Process Automation" loading="lazy"
+                            class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Robot Process Automation</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("Time Management", "Infosys Springboard", "Time Mangement.png")'>
+                        <img src="Images/Time Mangement.png" alt="Time Management" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>Time Management</h4>
+                            <p>Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass-card" data-category="internship"
+                        onclick='openCertModal("ISAMRE Symposium", "National Institute of Ocean Technology, Chennai", "ISAMRE.png")'>
+                        <img src="Images/ISAMRE.png" alt="ISAMRE Symposium" loading="lazy" class="cert-thumb">
+                        <div class="cert-card-body">
+                            <h4>ISAMRE Symposium</h4>
+                            <p>National Institute of Ocean Technology, Chennai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / CONTACT -->
+        <section id="contact" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">04 / CONTACT</span>
+                    <h2 class="section-title">Let's Build <span class="gradient-text">Something Together</span></h2>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Left: Contact Details -->
+                    <div class="contact-info glass-card">
+                        <div class="status-pill">
+                            <span class="status-dot"></span>
+                            AVAILABLE FOR NEW ROLES
+                        </div>
+                        <h3>Get in Touch</h3>
+                        <p class="contact-lead">Open to AI/ML Engineer, Agentic AI, and Data Science opportunities.
+                            Feel free to reach out directly or send a message.</p>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-meta">
+                                <span>Email</span>
+                                <div class="email-copy-row">
+                                    <a href="mailto:thamotharan.ofi@gmail.com">thamotharan.ofi@gmail.com</a>
+                                    <button type="button" class="copy-btn" id="copyEmailBtn"
+                                        aria-label="Copy email address" title="Copy email">
+                                        <i class="far fa-copy"></i> <span>Copy</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-meta">
+                                <span>Location &amp; Phone</span>
+                                <p>Chennai, Tamil Nadu &bull; <a href="tel:+918637692826">+91 8637692826</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="https://github.com/thamosl" target="_blank" rel="noopener" class="social-pill">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/thamo-tharan-042a942b3/" target="_blank" rel="noopener"
+                                class="social-pill">
+                                <i class="fab fa-linkedin-in"></i> LinkedIn
+                            </a>
+                            <a href="https://wa.me/918637692826?text=Hi%20Thamotharan!" target="_blank" rel="noopener"
+                                class="social-pill">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Glassmorphic Contact Form -->
+                    <form class="contact-form glass-card" id="contactForm">
+                        <div class="form-group">
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" name="name" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderEmail">Email Address</label>
+                            <input type="email" id="senderEmail" name="email" placeholder="jane@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderSubject">Subject</label>
+                            <input type="text" id="senderSubject" name="subject"
+                                placeholder="AI/ML Engineer Opportunity" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderMessage">Message</label>
+                            <textarea id="senderMessage" name="message" rows="4"
+                                placeholder="Tell me about the role or project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-gradient btn-full">
+                            Send Message <span aria-hidden="true">→</span>
+                        </button>
+                        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 Thamotharan. All rights reserved.</p>
+        <div class="container footer-inner">
+            <span class="logo">T.D.</span>
+            <p>&copy; 2026 Thamotharan D. Built for Agentic AI &amp; ML Engineering.</p>
+            <div class="footer-links">
+                <a href="https://github.com/thamosl" target="_blank" rel="noopener" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/thamo-tharan-042a942b3/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
     </footer>
 
-    <!-- Connect Apps Modal -->
-    <div class="cert-modal" id="connectModal">
-        <div class="cert-modal-overlay" onclick="closeConnectModal()"></div>
-        <div class="cert-modal-content" style="max-width: 500px; height: auto; padding: 3rem 2rem;">
-            <button class="cert-modal-close" onclick="closeConnectModal()"><i class="fas fa-times"></i></button>
-            <div class="cert-modal-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 style="font-size: 2rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Syncopate', sans-serif;">
-                    Let's Connect</h2>
-                <p style="color: var(--accent); font-size: 1.1rem;">Choose a platform to chat</p>
+    <!-- Resume & Cover Letter Modal -->
+    <div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+        <div class="modal-overlay" onclick="closeResumeModal()"></div>
+        <div class="modal-content resume-modal-content glass-card">
+            <button class="modal-close" onclick="closeResumeModal()" aria-label="Close Resume Modal"><i
+                    class="fas fa-times"></i></button>
+            <div class="resume-modal-header">
+                <div>
+                    <span class="section-kicker">CURRICULUM VITAE</span>
+                    <h2 id="resumeModalTitle">Thamotharan D</h2>
+                    <p>AI/ML Engineer &amp; Agentic AI Builder &bull; Chennai, Tamil Nadu &bull;
+                        thamotharan.ofi@gmail.com &bull; +91 8637692826</p>
+                </div>
+                <button class="btn-gradient" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print / Save PDF
+                </button>
             </div>
-            <div class="connect-options">
-                <a href="mailto:thamotharan.ofi@gmail.com?subject=Hello!" class="connect-btn mail">
-                    <i class="fas fa-envelope"></i> Email
-                </a>
-                <a href="https://www.linkedin.com/in/thamo-tharan-042a942b3/" target="_blank"
-                    class="connect-btn linkedin">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://www.instagram.com/thamo_33/" target="_blank" class="connect-btn instagram">
-                    <i class="fab fa-instagram"></i> Instagram
-                </a>
-                <a href="https://wa.me/918637692826?text=Hi%20Thamotharan!" target="_blank"
-                    class="connect-btn whatsapp">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                </a>
+
+            <div class="resume-modal-body">
+                <div class="resume-block">
+                    <h4>Summary</h4>
+                    <p>B.Tech AI &amp; Data Science graduate (8.6 CGPA) building modular, evaluated,
+                        low-hallucination Agentic AI systems, real-time WebRTC voice assistants, and RAG pipelines
+                        verified with LLM-as-a-Judge and Pytest.</p>
+                </div>
+                <div class="resume-block">
+                    <h4>Education</h4>
+                    <p><strong>B.Tech Artificial Intelligence &amp; Data Science</strong> — Jerusalem College of
+                        Engineering, Chennai (2022–2026) &bull; CGPA: 8.6/10</p>
+                </div>
+                <div class="resume-block">
+                    <h4>Experience</h4>
+                    <p><strong>Tech Support Analyst Intern</strong> — Effivity Technologies (Dec 2025 – Feb 2026)<br>
+                        Diagnosed and resolved technical issues and collaborated with engineering and product teams on
+                        root causes; built Power BI dashboards and automated reporting with Python, SQL, and C#.</p>
+                </div>
+                <div class="resume-block">
+                    <h4>Key Projects</h4>
+                    <ul>
+                        <li><strong>BEEP Voice Agent:</strong> Real-time WebRTC voice assistant (~1.3s E2E latency:
+                            891ms LLM, 442ms TTS) + MCP tool server with verbal confirmation guardrails.</li>
+                        <li><strong>IT Support Agentic RAG:</strong> Semantic retrieval + web-search fallback; boosted
+                            accuracy from 68% to 90%+ via LLM-as-a-Judge &amp; Pytest-verified FastAPI microservices.
+                        </li>
+                        <li><strong>Deep Search Agent:</strong> Multi-step CoT research agent with HITL query refinement
+                            via Pydantic structured outputs and FastAPI endpoints.</li>
+                    </ul>
+                </div>
+                <div class="resume-block">
+                    <h4>Core Certifications</h4>
+                    <p>Google Data Analytics Professional Certificate &bull; Microsoft ML Professional Certificate
+                        &bull;
+                        HackerRank SQL (Advanced) &bull; AWS Certified Cloud Practitioner</p>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Expanded Certificate Modal -->
-    <div class="cert-modal" id="certModal">
-        <div class="cert-modal-overlay"></div>
-        <div class="cert-modal-content">
-            <button class="cert-modal-close" id="certModalClose"><i class="fas fa-times"></i></button>
-            <div class="cert-modal-header" style="text-align: center; margin-bottom: 2rem;">
-                <h2 id="modalCertTitle"
-                    style="font-size: 2rem; color: #fff; margin-bottom: 0.5rem; font-family: 'Syncopate', sans-serif;">
-                    Certificate Name</h2>
-                <p id="modalCertOrg" style="color: var(--accent); font-size: 1.2rem;">Issuing Organization</p>
+    <div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalCertTitle">
+        <div class="modal-overlay" id="certModalOverlay"></div>
+        <div class="modal-content cert-modal-content glass-card">
+            <button class="modal-close" id="certModalClose" aria-label="Close certificate modal"><i
+                    class="fas fa-times"></i></button>
+            <div class="cert-modal-header">
+                <h2 id="modalCertTitle">Certificate Name</h2>
+                <p id="modalCertOrg">Issuing Organization</p>
             </div>
-            <div class="cert-modal-image-container"
-                style="flex: 1; width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; border-radius: 12px; background: rgba(0,0,0,0.3); padding: 1rem;">
-                <!-- Placeholder Elements -->
-                <div id="modalPlaceholderIcon" style="display: flex; flex-direction: column; align-items: center;">
-                    <i class="fas fa-certificate"
-                        style="font-size: 4rem; color: rgba(255,255,255,0.1); margin-bottom: 1rem;"></i>
-                    <p id="modalPlaceholderText"
-                        style="color: var(--text-muted); text-align: center; font-family: 'Inter', sans-serif;">Image
-                        not provided yet.</p>
+            <div class="cert-modal-image-container">
+                <div id="modalPlaceholderIcon" class="cert-placeholder">
+                    <i class="fas fa-certificate"></i>
+                    <p id="modalPlaceholderText">Image not provided yet.</p>
                 </div>
-                <!-- Actual Image -->
-                <img id="modalCertImage" src="" alt="Certificate"
-                    style="display: none; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <img id="modalCertImage" src="" alt="Certificate Preview" style="display: none;">
             </div>
         </div>
     </div>
@@ -616,7 +1318,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
-
 
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZCJZ8S2" height="0" width="0"
